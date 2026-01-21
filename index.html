@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANNAMALAI UNIVERSITY</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+        body { background: linear-gradient(120deg, #1d2671, #c33764); min-height: 100vh; }
+
+        .navbar-header {
+            position: sticky; top: 0; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 24px; background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .times-logo { height: 45px; }
+
+        .cta-button {
+            background: #e53935; color: #fff;
+            padding: 9px 20px; border-radius: 25px;
+            text-decoration: none; font-weight: 600;
+        }
+
+        .page-wrapper { display: flex; justify-content: center; padding: 50px 15px; }
+
+        .form-container {
+            background: #fff; max-width: 500px; width: 100%;
+            padding: 30px; border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { font-weight: 600; display: block; margin-bottom: 6px; }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%; padding: 10px;
+            border-radius: 6px; border: 1px solid #ccc;
+        }
+
+        .btn-submit {
+            width: 100%; padding: 12px;
+            background: linear-gradient(120deg, #1d2671, #c33764);
+            border: none; color: #fff; border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .university-heading {
+            text-align: center; font-family: "Times New Roman", serif;
+            font-size: 28px; font-weight: 700; color: #0b2a7a;
+        }
+
+        .university-heading span { font-size: 20px; }
+        .university-heading small { font-size: 18px; }
+
+        .modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.6);
+            justify-content: center; align-items: center; z-index: 9999;
+        }
+
+        .modal-content {
+            background: #fff; padding: 25px;
+            border-radius: 10px; text-align: center;
+            max-width: 350px; width: 90%;
+        }
+
+        .modal-content h3 { color: green; }
+
+        .modal-content button {
+            margin-top: 15px; padding: 8px 20px;
+            background: #1d2671; color: #fff;
+            border: none; border-radius: 5px; cursor: pointer;
+        }
+        /* FOOTER BASE */
+.bizmarg-footer {
+    background-color: #0b1b3f;
+    color: #ffffff;
+    padding: 50px 20px 30px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* CONTAINER */
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* LOGO SECTION */
+.logo-section {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo-text {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.tagline {
+    font-size: 14px;
+    color: #cfd6ff;
+}
+
+/* MAIN FOOTER CONTENT */
+.main-footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* ADDRESS */
+.address-title {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.address-column p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e1e4ff;
+}
+
+/* FOOTER NAV */
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-nav a:hover {
+    color: #ffb703;
+}
+
+/* SOCIAL ICONS */
+.social-icons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.social-icon-img {
+    width: 26px;
+    height: 26px;
+    transition: transform 0.3s ease;
+}
+
+.social-link:hover .social-icon-img {
+    transform: scale(1.15);
+}
+
+/* SEPARATORS */
+.separator-line {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin: 25px 0;
+}
+
+/* LEGAL SECTION */
+.legal-section {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #e1e4ff;
+}
+
+.disclaimer-title,
+.note-title {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* POLICY LINKS */
+.policy-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.policy-links a {
+    color: #cfd6ff;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.policy-links a:hover {
+    color: #ffb703;
+}
+
+/* COPYRIGHT */
+.copyright-section {
+    text-align: center;
+    font-size: 13px;
+    color: #cfd6ff;
+}
+
+.powered-by {
+    margin-top: 10px;
+}
+
+.tuskmelon-logo {
+    margin-top: 6px;
+    height: 22px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .main-footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-nav {
+        align-items: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<header class="navbar-header">
+    <img src="image.png" class="times-logo">
+    <a href="#eventForm" class="cta-button">Register Now</a>
+</header>
+
+<div class="page-wrapper">
+    <div class="form-container">
+        <h2 class="university-heading">
+            ANNAMALAI UNIVERSITY <br>
+            <span>(Accredited with “A+” Grade by NAAC)</span><br>
+            <small>Annamalainagar – 608 002.</small>
+        </h2>
+
+        <p>Please fill the details to contact & register for the event</p>
+
+        <form id="eventForm">
+            <div class="form-group"><label>Full Name</label><input type="text" name="Name" required></div>
+            <div class="form-group"><label>Email</label><input type="email" name="Email" required></div>
+            <div class="form-group"><label>Mobile Number (Whatsapp No)</label><input type="tel" name="Mobile" required></div>
+            <div class="form-group">
+                <label>Industry</label>
+                <select name="Industry">
+                    <option>Select</option>
+                    <option>Manufacturing</option>
+                    <option>Trading</option>
+                    <option>Services</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Idea</label><textarea rows="3" name="Idea"></textarea></div>
+            <button type="submit" class="btn-submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="successModal">
+    <div class="modal-content">
+        <h3>✅ Success</h3>
+        <p>Your registration has been submitted successfully.</p>
+        <button onclick="closeModal()">OK</button>
+    </div>
+</div>
+
+<script>
+const scriptURL = "https://formspree.io/f/xzddkqzb";
+
+document.getElementById("eventForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    fetch(scriptURL, {
+        method: "POST",
+        body: formData,
+        headers: {
+            'Accept': 'application/json'
+        }
+    }).then(() => {
+        document.getElementById("successModal").style.display = "flex";
+        this.reset();
+    }).catch(err => {
+        alert("Submission failed");
+    });
+});
+
+function closeModal(){
+    document.getElementById("successModal").style.display = "none";
+}
+</script>
+<footer class="bizmarg-footer">
+    <div class="footer-container">
+        <div class="logo-section">
+            <h1 class="logo-text">BizMarg</h1>
+            <p class="tagline">The Growth Path for MSMEs & Startups.</p>
+        </div>
+
+        <div class="main-footer-content">
+            <div class="address-column">
+                <p class="address-title">Address:</p>
+                <p>63B, 1st Floor, Janakpuri 1st Street, Velachery, Chennai-600042</p>
+                <br>
+                <p>Cosmos Gardens, Plot No. 26, Next to Foundree Preschool Road, Near Cafe Peter, Baner, Pune-411045</p>
+            </div>
+            
+            <nav class="footer-nav">
+             
+            </nav>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/p/BizMarg-Consulting-Services-Pvt-Ltd-61578658029489/" aria-label="Facebook" class="social-link">
+                    <img src="facebook (2).png" alt="Facebook" class="social-icon-img">
+                </a>
+                <a href="https://www.linkedin.com/company/bizmarg-consulting-services-private-limited/posts/" aria-label="LinkedIn" class="social-link">
+                    <img src="social (1).png" alt="LinkedIn" class="social-icon-img">
+                </a>
+                <a href="https://x.com/Bizmargservices" aria-label="X (Twitter)" class="social-link">
+                    <img src="twitter.png" alt="X (Twitter)" class="social-icon-img">
+                </a>
+                <a href="https://www.instagram.com/bizmargofficial?igsh=dWhqM2JyZGF6eTg0" aria-label="Instagram" class="social-link">
+                    <img src="instagram (2).png" alt="Instagram" class="social-icon-img">
+                </a>
+            </div>
+        </div>
+
+        <hr class="separator-line">
+
+        <div class="legal-section">
+            <p class="disclaimer-title">Disclaimer:</p>
+            <p class="disclaimer-text">BizMarg Consulting Services Private Limited is a business consultancy firm that offers guidance, advisory, and consultation services only. Please note that we do not offer any form of financial, legal, or regulatory guarantees.</p>
+
+            <p class="note-title">Note:</p>
+            <p class="note-text">Payments for services are accepted only in the name of BizMarg Consulting Services Private Limited. The payment must be made exclusively to our official Current Account via NEFT, IMPS, RTGS, or through approved digital payment gateways such as Cashfree and Razorpay. We do not accept any payments made to personal accounts or under any other name. Clients are advised to verify the account details before initiating any transactions. BizMarg is not responsible for any loss arising from payments made outside these authorized channels.</p>
+        </div>
+
+        <hr class="separator-line">
+
+        <div class="policy-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Refund Policy</a>
+        </div>
+
+        <div class="copyright-section">
+            <p>© 2025 Bizmarg. All rights reserved</p>
+            <p class="powered-by">Powered by</p>
+            <img src="https://via.placeholder.com/100x20" alt="Tuskmelon Logo" class="tuskmelon-logo">
+        </div>
+         
+    </div>
+</footer>
+
+</body>
+</html>
+
+
+
+
+
